@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Q&A</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #343a40;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 2rem auto;
+    }
+    .question-form, .questions-list {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 1.5rem;
+    }
+    .question-form input, .question-form textarea, .question-form button {
+      display: block;
+      width: 100%;
+      margin-bottom: 0.8rem;
+      padding: 0.6rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .question {
+      border-bottom: 1px solid #eee;
+      padding: 1rem 0;
+    }
+    .question h3 {
+      margin: 0;
+    }
+    .question p {
+      color: #555;
+    }
+    .unfinished {
+      background: #fff3cd;
+      color: #856404;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      border: 1px solid #ffeeba;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Community Module</h1>
+  </header>
+
+  <div class="container">
+    <div class="question-form">
+      <h2>Ask a Question</h2>
+      <input type="text" id="questionTitle" placeholder="Enter question title...">
+      <textarea id="questionBody" rows="4" placeholder="Enter question details..."></textarea>
+      <button id="submitQuestion">Submit Question</button>
+    </div>
+
+    <div class="questions-list">
+      <h2>Recent Questions</h2>
+      <div id="questionsContainer">
+        <div class="question">
+          <h3>How to center a div in CSS?</h3>
+          <p>I'm trying to center a div both horizontally and vertically. What's the simplest way?</p>
+        </div>
+        <div class="question">
+          <h3>What is the difference between let, var, and const in JavaScript?</h3>
+          <p>Can someone explain the difference in scope and use cases?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="unfinished">
+      <strong>Remarks:</strong> this web is under maintainance and improvement so the final project will be updated soon, bye!!!
+    </div>
+  </div>
+
+  <script>
+
+    const Store = {
+    init() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const u1 = { id: 'U_GUEST', name: 'Guest', reputation: 101, joinedAt: nowISO() };
+      const q1 = {
+        id: uid(),
+        title: 'How do I debounce an input in plain JavaScript?',
+        body: 'I\'m building a search box and want to avoid calling fetch() on every keystroke. How can I debounce without libraries? Any gotchas?',
+        tags: ['javascript','performance','frontend'],
+        score: 3,
+        views: 42,
+        createdAt: nowISO(),
+        authorId: u1.id,
+        answers: [],
+        comments: [ { id: uid(), body: 'Consider using AbortController too.', authorId: u1.id, createdAt: nowISO() } ],
+        acceptedAnswerId: null
+      };
+      const a1 = { id: uid(), qid: q1.id, body: 'Use setTimeout inside a closure and clear it on input. Example:\n\n```js\nfunction debounce(fn, delay=300){\n  let t;\n  return (...args) => { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), delay); };\n}\n```\n\nAttach to input\'s input event.', score: 5, createdAt: nowISO(), authorId: u1.id, comments: [] };
+      q1.answers.push(a1);
+
+      this.state = {
+        version: VERSION,
+        currentUserId: u1.id,
+        users: { [u1.id]: u1 },
+        questions: { [q1.id]: q1 },
+        votes: { questions: {}, answers: {} }, // votes[entityId][userId] => 1 | -1
+        tags: { javascript: 1, performance: 1, frontend: 1 },
+        activity: []
+      };
+      this.save();
+    },
+    getState() { return this.state; },
+    addQuestion({title, body, tags}) {
+      const s = this.state; const id = uid(); const user = s.users[s.currentUserId];
+      const q = { id, title, body, tags, score: 0, views: 0, createdAt: nowISO(), authorId: user.id, answers: [], comments: [], acceptedAnswerId: null };
+      s.questions[id] = q;
+      for (const t of tags) s.tags[t] = (s.tags[t]||0)+1;
+      s.activity.unshift({ id: uid(), kind: 'ask', qid: id, at: nowISO(), by: user.id });
+      this.save();
+      return id;
+    },
+    addAnswer(qid, body) {
+      const s = this.state; const user = s.users[s.currentUserId];
+      const ans = { id: uid(), qid, body, score: 0, createdAt: nowISO(), authorId: user.id, comments: [] };
+      s.questions[qid].answers.push(ans);
+      s.activity.unshift({ id: uid(), kind: 'answer', qid, at: nowISO(), by: user.id });
+      this.save(); return ans.id;
+    },
+    addComment(kind, id, body) { // kind: 'q' | 'a'
+      const s = this.state; const user = s.users[s.currentUserId];
+      const c = { id: uid(), body, authorId: user.id, createdAt: nowISO() };
+      if (kind === 'q') s.questions[id].comments.push(c);
+      else {
+        const q = Object.values(s.questions).find(q => q.answers.some(a => a.id === id));
+        const a = q.answers.find(a => a.id === id); a.comments.push(c);
+      }
+      this.save();
+    },
+    vote(kind, id, delta) {
+      const s = this.state; const userId = s.currentUserId;
+      const bucket = (kind==='q' ? s.votes.questions : s.votes.answers);
+      const map = bucket[id] || (bucket[id] = {});
+      const prev = map[userId] || 0; // prevent double voting
+      const next = prev === delta ? 0 : delta; // toggle if same direction
+      map[userId] = next;
+      const scoreDelta = next - prev;
+      if (kind==='q') s.questions[id].score += scoreDelta;
+      else {
+        const q = Object.values(s.questions).find(q => q.answers.some(a => a.id === id));
+        const a = q.answers.find(a => a.id === id); a.score += scoreDelta;
+      }
+      this.save();
+    },
+    acceptAnswer(qid, aid) {
+      const s = this.state; const q = s.questions[qid];
+      if (!q) return;
+      q.acceptedAnswerId = aid;
+      this.save();
+    },
+    incView(qid) { const q = this.state.questions[qid]; if (q) { q.views += 1; this.save(); } },
+    reset() { localStorage.removeItem(STORAGE_KEY); this.init(); },
+  };
+
+    const submitBtn = document.getElementById('submitQuestion');
+    const questionsContainer = document.getElementById('questionsContainer');
+
+    submitBtn.addEventListener('click', () => {
+      const title = document.getElementById('questionTitle').value;
+      const body = document.getElementById('questionBody').value;
+
+      if(title.trim() && body.trim()){
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question');
+        questionDiv.innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+        questionsContainer.prepend(questionDiv);
+
+        document.getElementById('questionTitle').value = '';
+        document.getElementById('questionBody').value = '';
+      } else {
+        alert("Please enter both a title and details for your question.");
+      }
+    });
+    var count = 0 ;
+    let x = 0;
+    let y = 0;
+    document.addEventListener('mousemove', () => {
+         x = event.movementX;
+         y = event.movementY;
+         if( x !== 0 && y !==0 ){
+            count = 0;
+            console.log("Hi"+count);
+         }
+          });   
+     document.addEventListener('keypress', () => {
+         if(event.key){
+            count = 0;
+            console.log("Hi"+count);
+         }    
+         
+     }); 
+     
+    setInterval(() => {
+    //  document.addEventListener('keypress', () ={
+    //      if(event.key==""){
+
+    //      }
+    //  }) 
+        count++; 
+      console.log(count);
+      console.log(x);
+      console.log(y);   
+      if (count >=10){
+            alert("Supend your activity");
+            console.log("10SECONDS");
+            count = 0;
+        } 
+    }, 10000);
+
+    for (const it of filtered) {
+        const item = el('div', { class: 'qitem' });
+        const left = el('div', { class: 'scorebox' }, [
+          el('div', { class: 'score', text: String(it.score||0) }),
+          el('div', { class: 'meta', text: 'votes' }),
+          el('div', { class: 'meta', text: `${it.answers.length} answers` }),
+        ]);
+        const right = el('div', {}, [
+          el('div', { class: 'state-badges' }, [
+            it.acceptedAnswerId ? el('span', { class: 'badge solved', text: 'Solved' }) : (it.answers.length===0 ? el('span', { class: 'badge unanswered', text: 'Unanswered' }) : null)
+          ].filter(Boolean)),
+          el('div', { class: 'title' }, [ el('a', { href: `#/q/${it.id}`, text: it.title }) ]),
+          el('div', { class: 'meta', text: `${it.views} views • asked ${new Date(it.createdAt).toLocaleDateString()}  tags:` }),
+          el('div', { class: 'tags' }, it.tags.map(tag => Views.tagChip(tag)))
+        ]);
+        item.appendChild(left); item.appendChild(right);
+        body.appendChild(item);
+      }
+
+
+  </script>
+</body>
+</html>

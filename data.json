@@ -1,0 +1,226 @@
+{
+  "0": {
+    "title": "How do I set up multiple departments in Zoho Desk?",
+    "category": "Feature",
+    "detail": "I need help configuring multiple departments so tickets can be routed automatically based on certain conditions. Is there a setting for this or do I need to use APIs?",
+    "comments": [
+      "You can do this in Setup > Departments.",
+      "Also check out the automation rules so tickets go to the right department."
+    ],
+    "vote": 2,
+    "replyObject": {}
+  },
+  "1": {
+    "title": "What are the best practices for Knowledge Base article SEO in Zoho Desk?",
+    "category": "Enhancement",
+    "detail": "I want to improve visibility of KB articles so that customers find them easily. Which fields should I optimise (titles, tags, content)?",
+    "comments": [
+      "Use descriptive headings and tags, also ensure content is well-structured.",
+      "Zoho Desk allows adding meta description—use keywords there."
+    ],
+    "vote": 5,
+    "replyObject": {}
+  },
+  "2": {
+    "title": "Is there a way to auto-assign tickets based on category in Zoho Desk?",
+    "category": "UI",
+    "detail": "When a user selects a category in the portal, can the ticket be auto-assigned to a specific agent or team without manual intervention?",
+    "comments": [
+      "Yes — use Assignment Rules",
+      "Make sure the category is mapped properly to the department you want."
+    ],
+    "vote": 3,
+    "replyObject": {}
+  },
+  "3": {
+    "title": "How to enable email notifications for community posts in Zoho Desk?",
+    "category": "Bug",
+    "detail": "Users are not getting emails when someone replies to their topic in the Community forum. What settings should I check?",
+    "comments": [
+      "Check your Notification settings under community setup.",
+      "Also verify that the user has email notifications enabled in their profile."
+    ],
+    "vote": 4,
+    "replyObject": {}
+  },
+  "4": {
+    "title": "How to restrict certain forums so only agents can post announcements?",
+    "category": "Feature",
+    "detail": "We want some forums to be agent-only for announcements; how do I set permissions for that in Zoho Desk Community?",
+    "comments": [
+      "You can configure roles/permissions in the Community module.",
+      "Also some forums might allow read-only posts from other users."
+    ],
+    "vote": 1,
+    "replyObject": {}
+  },
+  "5": {
+    "title": "Can I integrate Zoho Desk Community with Slack or Teams for notifications?",
+    "category": "Enhancement",
+    "detail": "Any webhook or integration that sends new community posts or replies to a Slack/Teams channel automatically?",
+    "comments": [
+      "Search for Zoho Desk’s webhook options in Community settings.",
+      "You might need to use third party tools or custom scripts."
+    ],
+    "vote": 2,
+    "replyObject": {}
+  },
+  "6": {
+    "title": "Why are some community topics not visible to all users?",
+    "category": "Bug",
+    "detail": "We have private categories, but some topics in supposedly public categories are missing when viewed by certain users.",
+    "comments": [
+      "Check category visibility settings.",
+      "Also check if the user is logged in or has the correct role."
+    ],
+    "vote": 3,
+    "replyObject": {}
+  },
+  "7": {
+    "title": "How to migrate old FAQs into Zoho Desk Community forums?",
+    "category": "Feature",
+    "detail": "We have FAQs from our old support site. Is there a way to import or bulk upload them into community topics in Zoho Desk?",
+    "comments": [
+      "Perhaps use CSV or API to create topics programmatically.",
+      "Check if Zoho provides import tools for this."
+    ],
+    "vote": 2,
+    "replyObject": {}
+  },
+  "8": {
+    "title": "What customization options are available for Community UI branding in Zoho Desk?",
+    "category": "UI",
+    "detail": "We want the community forum to match our company branding (colors, logo, layout). What can be customized and what cannot?",
+    "comments": [
+      "Zoho allows theme modifications, custom CSS/HTML in some plans.",
+      "Check the community module settings for branding and theme options."
+    ],
+    "vote": 4,
+    "replyObject": {}
+  },
+  "9": {
+    "title": "How to moderate user replies before they appear in Community?",
+    "category": "Bug",
+    "detail": "We want replies to new topics to be reviewed first so inappropriate content doesn’t appear. What settings control this in Zoho Desk?",
+    "comments": [
+      "There’s a moderation setting under Community channels.",
+      "Set approvals required for topics and replies."
+    ],
+    "vote": 3,
+    "replyObject": {}
+  },
+  "10": {
+    "title": "Does Zoho Desk support threaded replies or nested comments in Community topics?",
+    "category": "Question",
+    "detail": "When someone replies to a reply, is that displayed under that reply (nested), or flat? If nested isn’t supported, are there workarounds?",
+    "comments": [
+      "Currently replies are flat — doesn’t support deep nesting by default.",
+      "You could simulate nesting via quoting or markdown."
+    ],
+    "vote": 1,
+    "replyObject": {}
+  },
+  "11": {
+    "title": "How to search within community posts by tag or category only?",
+    "category": "UX",
+    "detail": "We want users to be able to filter community topics by category/tag so they find relevant content faster. What can be done?",
+    "comments": [
+      "Use filters in the community home page.",
+      "Maybe use advanced search if your plan supports it."
+    ],
+    "vote": 2,
+    "replyObject": {}
+  },
+  "12": {
+    "title": "What are the SLA (Service Level Agreement) settings for community replies vs tickets in Zoho Desk?",
+    "category": "Feature",
+    "detail": "Do community posts have SLA metrics (time to reply etc.) and how are those defined or monitored?",
+    "comments": [
+      "Check Zoho Desk’s reports or dashboards.",
+      "Might require custom reports or Analytics module."
+    ],
+    "vote": 2,
+    "replyObject": {}
+  },
+  "13": {
+    "title": "Can users edit or delete their community posts in Zoho Desk?",
+    "category": "Bug",
+    "detail": "We need to allow users to correct typos or update their posts. Do community posts have edit/delete permissions and what are the limits?",
+    "comments": [
+      "test 1",
+      "sfg",
+      "testing",
+      "Yes — check the permissions under user roles in community settings.",
+      "There’s usually a time window for edits/deletes."
+    ],
+    "vote": 1,
+    "replyObject": {
+      "0": [
+        "this is "
+      ]
+    }
+  },
+  "14": {
+    "title": "Is there mobile app support for Zoho Desk Community forums?",
+    "category": "Question",
+    "detail": "Can users access and participate in the community via Zoho’s mobile apps or via a mobile-optimized web interface?",
+    "comments": [
+      "Yes — Zoho Desk has responsive UI; also certain apps may embed the community.",
+      "Check with your plan features."
+    ],
+    "vote": 4,
+    "replyObject": {}
+  },
+  "15": {
+    "title": "How do I export community posts or metrics (replies, views) for reporting?",
+    "category": "Enhancement",
+    "detail": "We want to pull data such as number of views, replies, votes etc., for community topics to analyse trends. Is there a built-in export or API?",
+    "comments": [
+      "Zoho Desk has reporting and dashboard tools; also check if API supports community metrics.",
+      "If not built-in, perhaps create custom reports."
+    ],
+    "vote": 4,
+    "replyObject": {
+      "1": [
+        "This is just or checking.....",
+        "this is just for creating UI"
+      ]
+    }
+  },
+  "16": {
+    "title": "test ",
+    "category": "UI",
+    "detail": "Checking",
+    "comments": [
+      "yes this feature can be done "
+    ],
+    "replyObject": {
+      "0": [
+        "how?"
+      ]
+    },
+    "vote": 0
+  },
+  "17": {
+    "title": "this is just for testing",
+    "category": "Enhancement",
+    "detail": "testing",
+    "comments": [],
+    "replyObject": {},
+    "vote": 1
+  },
+  "18": {
+    "title": "hi",
+    "category": "UX",
+    "detail": "thiaspo",
+    "comments": [
+      "hi \n"
+    ],
+    "replyObject": {
+      "0": [
+        "sdaf"
+      ]
+    },
+    "vote": 0
+  }
+}
